@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(160deg, #1a1a1a, #2b2b2b);
+        color: #ffffff;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 420px;
+        padding: 20px;
+        text-align: center;
+    }
+
+    h1 {
+        font-weight: 300;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+    }
+
+    .gallery {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        scroll-snap-type: x mandatory;
+    }
+
+    .gallery img {
+        width: 85%;
+        max-width: 320px;
+        border-radius: 18px;
+        scroll-snap-align: center;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+
+    .btn {
+        margin-top: 30px;
+        padding: 14px 40px;
+        border-radius: 40px;
+        border: none;
+        background: #ffffff;
+        color: #000;
+        font-size: 16px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .yes-page img {
+        width: 100%;
+        border-radius: 20px;
+        margin-top: 25px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+    }
+
+    .heart {
+        font-size: 28px;
+        margin-top: 15px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- PAGE 1 -->
+    <div id="page1">
+        <h1>Will you be my Valentine?</h1>
+
+        <div class="gallery">
+            <img src="images/img1.jpg" alt="Us 1">
+            <img src="images/img2.jpg" alt="Us 2">
+        </div>
+
+        <button class="btn" onclick="goYes()">YES</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="hidden yes-page">
+        <h1>Chee Sasur said yes</h1>
+        <div class="heart">❤️</div>
+        <img src="images/img3.jpg" alt="Her">
+    </div>
+
+</div>
+
+<script>
+    function goYes() {
+        document.getElementById("page1").classList.add("hidden");
+        document.getElementById("page2").classList.remove("hidden");
+    }
+</script>
+
+</body>
+</html>
